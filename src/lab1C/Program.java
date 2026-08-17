@@ -1,4 +1,4 @@
-package lab3;
+package lab1C;
 
 public class Program {
 

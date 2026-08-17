@@ -1,4 +1,4 @@
-package lab4;
+package lab1D;
 
 import java.util.Scanner;
 
