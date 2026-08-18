@@ -34,4 +34,7 @@ public class AccountDetails {
 		return accountInfo;
 	}
 	
+	public void AddInterest() {
+		balance += balance * 0.025;
+	}
 }
