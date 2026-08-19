@@ -11,22 +11,22 @@ public class Game extends Canvas {
 	public static void main(String[] args) {
 		 new Game();
 		String name = "Ross";
-		System.out.println(name.charAt(2));
-		System.out.println(name.toUpperCase());
-		System.out.println(name.toLowerCase());
-		for (char letter : name.toCharArray()) {
-			System.out.println(letter);
-		}
-		System.out.println();
-		System.out.println(name.startsWith("R"));
-		System.out.println(name.endsWith("s"));
-		System.out.println();
-
-		System.out.println(name.indexOf("o"));
-		System.out.println(name.indexOf("B"));
-
-		String fullName  = (name + " Swindle");
-		System.out.println(fullName);
+//		System.out.println(name.charAt(2));
+//		System.out.println(name.toUpperCase());
+//		System.out.println(name.toLowerCase());
+//		for (char letter : name.toCharArray()) {
+//			System.out.println(letter);
+//		}
+//		System.out.println();
+//		System.out.println(name.startsWith("R"));
+//		System.out.println(name.endsWith("s"));
+//		System.out.println();
+//
+//		System.out.println(name.indexOf("o"));
+//		System.out.println(name.indexOf("B"));
+//
+//		String fullName  = (name + " Swindle");
+//		System.out.println(fullName);
 
 //		StringBuilder sb = new StringBuilder("Bruce Springsteen ");
 //		sb.append("is the artist ever");
