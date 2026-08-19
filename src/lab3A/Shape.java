@@ -2,11 +2,13 @@ package lab3A;
 
 import java.awt.Color;
 
-public class Ball {
-	public Color color;
+
+public class Shape {
+	private Color color;
 	public int x, y, w, h;
 	private int dirX, dirY;
 	private int splitCooldown = 0;
+	private ShapeType shapeType;
 	
 	public static int worldW;
 	public static int worldH;
@@ -19,12 +21,20 @@ public class Ball {
 		return dirY;
 	}
 	
+	public ShapeType getShapeType() {
+		return shapeType;
+	}
+	
+	public Color getColor() {
+		return color;
+	}
+	
 	public static void setWorld(int w, int h) {
 		worldW = w;
 		worldH = h;
 	}
 	
-	public Ball (int x, int y, int w, int h, int dirX, int dirY, Color color) {
+	public Shape (int x, int y, int w, int h, int dirX, int dirY, Color color, ShapeType shapeType) {
 		this.x = x;
 		this.y = y;
 		this.w = w;
@@ -32,10 +42,15 @@ public class Ball {
 		this.dirX = dirX;
 		this.dirY = dirY;
 		this.color = color;
+		this.shapeType = shapeType;
 	}
 	
-	public Ball (int x, int y, int w, int h) {
-		this(x,y,w,h,10,10, Color.blue);
+	public Shape (int x, int y, int w, int h) {
+		this(x,y,w,h,10,10, Color.blue, ShapeType.Oval);
+	}
+	
+	public Shape (int x, int y, int w, int dirX, int dirY) {
+		this(x, y, w, w, dirX, dirY, Color.BLACK, ShapeType.Oval);
 	}
 
 	public boolean move() {

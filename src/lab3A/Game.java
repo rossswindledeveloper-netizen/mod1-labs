@@ -9,27 +9,48 @@ import javax.swing.*;
 
 public class Game extends Canvas {
 	public static void main(String[] args) {
-		new Game();
+		 new Game();
+		String name = "Ross";
+		System.out.println(name.charAt(2));
+		System.out.println(name.toUpperCase());
+		System.out.println(name.toLowerCase());
+		for (char letter : name.toCharArray()) {
+			System.out.println(letter);
+		}
+		System.out.println();
+		System.out.println(name.startsWith("R"));
+		System.out.println(name.endsWith("s"));
+		System.out.println();
+
+		System.out.println(name.indexOf("o"));
+		System.out.println(name.indexOf("B"));
+
+		String fullName  = (name + " Swindle");
+		System.out.println(fullName);
+
+//		StringBuilder sb = new StringBuilder("Bruce Springsteen ");
+//		sb.append("is the artist ever");
+//		sb.insert(24, " greatest");
+//		sb.replace(34, 40, "rock singer");
+//		System.out.println(sb.toString());
 	}
 
-	// create an array of 3 balls
-	ArrayList<Ball> balls = new ArrayList<>();
-
-	// call this array balls
+	ArrayList<Shape> shapes = new ArrayList<>();
 
 	Game() {
 
-		balls.add(new Ball(50, 50, 50, 50));
+		shapes.add(new Shape(50, 50, 50, 50));
+		shapes.add(new Shape(150, 100, 50, 50, 10, 10, Color.YELLOW, ShapeType.Rectangle));
 
 		JFrame frame = new JFrame();
-		this.setSize(1920, 1000);
+		this.setSize(1000, 800);
 		frame.add(this);
 		frame.pack();
 		frame.setVisible(true);
 
 		this.createBufferStrategy(2);
 
-		Ball.setWorld(1920, 1000);
+		Shape.setWorld(1000, 800);
 
 		Timer t = new Timer();
 		TimerTask tt = new TimerTask() {
@@ -51,26 +72,27 @@ public class Game extends Canvas {
 	}
 
 	public void draw() {
-		ArrayList<Ball> newBalls = new ArrayList<>();
-		for (Ball ball : balls) {
-			boolean hitWall = ball.move();
-			if (hitWall && ball.cansplit()) {
-				int newDirX = ball.getDirX();
-				int newDirY = ball.getDirY();
-				int newX = ball.x;
-				int newY = ball.y;
-				boolean hitVerticalWall = ball.x == 0 || ball.x + ball.w == Ball.worldW;
-				boolean hitHorizontalWall = ball.y == 0 || ball.y + ball.h == Ball.worldH;
+		ArrayList<Shape> newShapes = new ArrayList<>();
+		for (Shape shape : shapes) {
+			boolean hitWall = shape.move();
+			if (hitWall && shape.cansplit()) {
+				int newDirX = shape.getDirX();
+				int newDirY = shape.getDirY();
+				int newX = shape.x;
+				int newY = shape.y;
+				boolean hitVerticalWall = shape.x == 0 || shape.x + shape.w == Shape.worldW;
+				boolean hitHorizontalWall = shape.y == 0 || shape.y + shape.h == Shape.worldH;
 				if (hitVerticalWall && hitHorizontalWall) {
-					newDirX = ball.getDirX() > 0 ? 5 : -5;
+					newDirX = shape.getDirX() > 0 ? 5 : -5;
 					newX += newDirX;
 					newY += newDirY;
 				} else if (hitVerticalWall) {
-					newDirY = -ball.getDirY();
+					newDirY = -shape.getDirY();
 				} else if (hitHorizontalWall) {
-					newDirX = -ball.getDirX();
+					newDirX = -shape.getDirX();
 				}
 				Color newColor = Color.RED;
+				ShapeType newShapeType = ShapeType.Oval;
 				int randomColor = (int) (Math.random() * 5);
 				if (randomColor == 0) {
 					newColor = Color.RED;
@@ -84,16 +106,31 @@ public class Game extends Canvas {
 					newColor = Color.MAGENTA;
 				}
 
-				Ball newBall = new Ball(newX, newY, ball.w, ball.h, newDirX, newDirY, newColor);
+				int randomShape = (int) (Math.random() * 5);
+				if (randomShape == 0) {
+					newShapeType = ShapeType.Oval;
+				} else if (randomShape == 1) {
+					newShapeType = ShapeType.Rectangle;
+				} else if (randomShape == 2) {
+					newShapeType = ShapeType.ThreeDRectangle;
+				} else if (randomShape == 3) {
+					newShapeType = ShapeType.RoundRectangle;
+				} else if (randomShape == 4) {
+					newShapeType = ShapeType.Arc;
+				}
 
-				newBall.startsplitcooldown();
+				Shape newShape = new Shape(newX, newY, shape.w, shape.h, newDirX, newDirY, newColor, newShapeType);
 
-				newBalls.add(newBall);
+				newShape.startsplitcooldown();
+
+				newShapes.add(newShape);
+
+				shape.startsplitcooldown();
 
 			}
 		}
 
-		balls.addAll(newBalls);
+		shapes.addAll(newShapes);
 
 		BufferStrategy bs = this.getBufferStrategy();
 		Graphics g = bs.getDrawGraphics();
@@ -108,13 +145,21 @@ public class Game extends Canvas {
 
 		g.clearRect(0, 0, getWidth(), getHeight());
 
-		g.drawRect(0, 0, Ball.worldW, Ball.worldH);
+		g.drawRect(0, 0, Shape.worldW, Shape.worldH);
 
-		g.setColor(Color.blue);
-
-		for (Ball ball : balls) {
-			g.setColor(ball.color);
-			g.fillOval(ball.x, ball.y, ball.w, ball.h);
+		for (Shape shape : shapes) {
+			g.setColor(shape.getColor());
+			if (shape.getShapeType() == ShapeType.Oval) {
+				g.fillOval(shape.x, shape.y, shape.w, shape.h);
+			} else if (shape.getShapeType() == ShapeType.Rectangle) {
+				g.fillRect(shape.x, shape.y, shape.w, shape.h);
+			} else if (shape.getShapeType() == ShapeType.ThreeDRectangle) {
+				g.fill3DRect(shape.x, shape.y, shape.w, shape.h, true);
+			} else if (shape.getShapeType() == ShapeType.RoundRectangle) {
+				g.fillRoundRect(shape.x, shape.y, shape.w, shape.h, 20, 20);
+			} else if (shape.getShapeType() == ShapeType.Arc) {
+				g.fillArc(shape.x, shape.y, shape.w, shape.h, 0, 100);
+			}
 		}
 	}
 
