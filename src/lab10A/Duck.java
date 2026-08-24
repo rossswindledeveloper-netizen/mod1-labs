@@ -1,4 +1,4 @@
-package lab10;
+package lab10A;
 
 public class Duck extends Bird implements Flyable, Swimmable {
 

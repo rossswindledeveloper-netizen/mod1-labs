@@ -1,4 +1,4 @@
-package lab10;
+package lab10A;
 
 public abstract class Bird extends Animal {
 
