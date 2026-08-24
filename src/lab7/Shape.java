@@ -3,33 +3,33 @@ package lab7;
 import java.awt.Color;
 import java.awt.Point;
 
-public class Shape {
+public abstract class Shape {
 
-	Color colour;
-	Point position;
+    Color colour;
+    Point position;
 
-	Color getColour() {
-		return colour;
-	}
+    public Shape(Color colour, Point position) {
+        this.colour = colour;
+        this.position = position;
+    }
 
-	Point getPosition() {
-		return position;
-	}
+    Color getColour() {
+        return colour;
+    }
 
-	void setColour(Color colour) {
-		this.colour = colour;
-	}
+    Point getPosition() {
+        return position;
+    }
 
-	void setPosition(Point position) {
-		this.position = position;
-	}
+    void setColour(Color colour) {
+        this.colour = colour;
+    }
 
-	public Shape(Color colour, Point position) {
-		this.colour = colour;
-		this.position = position;
-	}
+    void setPosition(Point position) {
+        this.position = position;
+    }
 
-	String getCharacteristics() {
-		return "Colour: " + colour + "\nPosition: " + position;
-	}
+    String getCharacteristics() {
+        return "Colour: " + colour + "\nPosition: " + position;
+    }
 }
