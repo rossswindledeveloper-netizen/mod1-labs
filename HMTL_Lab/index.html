@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Orders Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+
+        <div class="header-content">
+
+            <h1>Customer Orders Dashboard</h1>
+
+            <nav>
+                <a href="#" class="active">Dashboard</a>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- Controls -->
+        <section class="card controls-card">
+
+            <div class="controls-heading">
+
+                <h2>Controls</h2>
+
+                <span>Day 2: Styled UI. JavaScript comes later.</span>
+
+            </div>
+
+
+            <label
+                for="customerSearch"
+                class="search-label">
+                Search customers
+            </label>
+
+
+            <div class="search-row">
+
+                <input
+                    type="text"
+                    id="customerSearch"
+                    placeholder="Type a name or country..."
+                >
+
+                <button type="button" disabled>
+                    Show more
+                </button>
+
+                <button type="button" disabled>
+                    Reset selection
+                </button>
+
+            </div>
+
+
+            <div class="controls-bottom">
+
+                <p>
+                    <strong>
+                        Counter: (will be set by JavaScript)
+                    </strong>
+                </p>
+
+                <p>
+                    Status: Ready
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Main dashboard -->
+        <div class="dashboard-grid">
+
+
+            <!-- Customers -->
+            <section class="card customers-card">
+
+                <div class="card-heading">
+
+                    <h2>Customers</h2>
+
+                    <span>
+                        <strong>Selected:</strong> none
+                    </span>
+
+                </div>
+
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Customer ID</th>
+                            <th>Name</th>
+                            <th>Country</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>CUST-001</td>
+                            <td>Acme Trading</td>
+                            <td>United Kingdom</td>
+                        </tr>
+
+                        <tr>
+                            <td>CUST-002</td>
+                            <td>France Foods</td>
+                            <td>France</td>
+                        </tr>
+
+                        <tr>
+                            <td>CUST-003</td>
+                            <td>Berlin Supplies</td>
+                            <td>Germany</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+
+                <p class="note">
+                    Rows will become clickable when JavaScript is added.
+                </p>
+
+            </section>
+
+
+            <!-- Orders -->
+            <section class="card">
+
+                <div class="card-heading">
+
+                    <h2>Orders</h2>
+
+                    <span>
+                        <strong>Selected:</strong> none
+                    </span>
+
+                </div>
+
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Date</th>
+                            <th>Total</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>ORD-1001</td>
+                            <td>2026-01-12</td>
+                            <td>£123.45</td>
+                        </tr>
+
+                        <tr>
+                            <td>ORD-1002</td>
+                            <td>2026-01-28</td>
+                            <td>£89.10</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+
+                <p class="note">
+                    Clicking orders will show details later.
+                </p>
+
+            </section>
+
+
+            <!-- Order Details -->
+            <section class="card">
+
+                <div class="card-heading">
+
+                    <h2>Order Details</h2>
+
+                    <span>
+                        Line items and totals
+                    </span>
+
+                </div>
+
+
+                <p class="note">
+                    Select an order to see line items.
+                </p>
+
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Product</th>
+                            <th>Qty</th>
+                            <th>Unit</th>
+                            <th>Line</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Example item</td>
+                            <td>2</td>
+                            <td>£10.00</td>
+                            <td>£20.00</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+
+                <p class="order-total">
+                    Order total: £20.00
+                </p>
+
+            </section>
+
+
+        </div>
+
+    </main>
+
+
+    <footer>
+
+        <div class="footer-content">
+            © 2026 Web Fundamentals
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
